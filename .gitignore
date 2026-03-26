@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# Virtual Env
+venv/
+.env
+
+# ML models
+*.pkl
+*.joblib
+
+# System files
+.DS_Store
+Thumbs.db

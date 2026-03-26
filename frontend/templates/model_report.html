@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance Report</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,700&f[]=clash-grotesk@200,300,400,700&f[]=chillax@200,400,500,700&f[]=panchang@200,300,400,500,600&f[]=poppins@100,200,300&f[]=quicksand@300,400,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #1c1c1c;
+            --bg-button: #393939;
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --text-muted: #e5e7eb;
+            --accent-indigo: #6366f1;
+            --accent-red: #f87171;
+            --accent-purple: #8b5cf6;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            font-family: 'General Sans', sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-indigo);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+        }
+
+        nav .flex.items-center.justify-center.h-16 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 4rem;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        nav span {
+            font-size: 1.875rem;
+            font-weight: 300;
+            background: linear-gradient(to right, #9ca3af, var(--text-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            font-family: 'Clash Grotesk', sans-serif;
+        }
+
+        /* Main content */
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 1rem;
+        }
+
+        main .content-wrapper {
+            width: 100%;
+            max-width: 80rem;
+        }
+
+        /* Alerts section */
+        .alerts {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 1rem 1rem 0 1rem;
+            width: 100%;
+        }
+
+        /* Content container */
+        .content-container {
+            max-width: 1280px;
+            background: transparent;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Page title */
+        .title-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .heading {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--text-primary), rgba(255, 255, 255, 0.7));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            font-family: 'Clash Grotesk', sans-serif;
+            text-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .subtitle .highlight {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Charts grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Chart containers */
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px var(--shadow);
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .chart-icon {
+            background: var(--bg-button);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .chart-card:hover .chart-icon {
+            background: var(--accent-indigo);
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        /* Back button */
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-family: 'General Sans', sans-serif;
+            width: fit-content;
+        }
+
+        .back-button:hover {
+            background: var(--bg-button);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--shadow);
+            color: var(--text-secondary);
+        }
+
+        .back-button:active {
+            transform: translateY(0);
+        }
+
+        .back-icon {
+            background: var(--bg-button);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover .back-icon {
+            background: var(--accent-indigo);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .content-container {
+                gap: 1.5rem;
+            }
+            .title-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="flex items-center justify-center h-16">
+                <!-- Logo -->
+                <a href="/">
+                    <span>GradeAI</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="content-wrapper">
+            <!-- Alerts Section -->
+            <div class="alerts">
+                <!-- Flashed messages would be rendered here if any -->
+            </div>
+            <!-- Content Block -->
+            <div class="content-container">
+                <!-- Page Title -->
+                <div class="title-card">
+                    <h1 class="heading">Model Performance Report</h1>
+                    <p class="subtitle">
+                        Latest results file: <span class="highlight">results.csv</span>
+                    </p>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Score Distribution -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <div class="chart-icon">
+                                <i class='bx bx-bar-chart-alt-2'></i>
+                            </div>
+                            Predicted Score Distribution
+                        </h3>
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+
+                    <!-- High vs Low Risk -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <div class="chart-icon">
+                                <i class='bx bx-pie-chart-alt'></i>
+                            </div>
+                            High vs Low Risk
+                        </h3>
+                        <canvas id="riskChart"></canvas>
+                    </div>
+
+                    <!-- Avg Score per Semester -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <div class="chart-icon">
+                                <i class='bx bx-line-chart'></i>
+                            </div>
+                            Average Score per Semester
+                        </h3>
+                        <canvas id="avgScoreChart"></canvas>
+                    </div>
+
+                    <!-- High vs Low Risk per Semester -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <div class="chart-icon">
+                                <i class='bx bx-bar-chart-alt-2'></i>
+                            </div>
+                            High vs Low Risk per Semester
+                        </h3>
+                        <canvas id="stackedChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <a href="/" class="back-button">
+                    <div class="back-icon">
+                        <i class='bx bx-left-arrow-alt'></i>
+                    </div>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sample data for demonstration (replace with actual dynamic data)
+            const scores = [85, 90, 78, 92, 88, 76, 95, 82, 89, 91, 84, 87, 93, 79, 96, 83, 94, 80, 86, 77]; // Example scores
+            const riskCounts = {"High Risk": 5, "Low Risk": 15}; // Example risk counts
+            const showSemester = true; // Assuming semester charts are shown
+            const semesters = ["Sem1", "Sem2", "Sem3"]; // Example semesters
+            const avgScores = [82, 88, 90]; // Example avg scores
+            const highCounts = [2, 2, 1]; // Example high risk counts per semester
+            const lowCounts = [8, 8, 9]; // Example low risk counts per semester
+
+            // Helper function to bin scores (e.g., 0-9, 10-19, etc.)
+            function binScores(arr, size = 10) {
+                if (!arr || arr.length === 0) return { labels: [], values: [] };
+                const bins = {};
+                arr.forEach(v => {
+                    const bucket = Math.floor(v / size) * size;
+                    bins[bucket] = (bins[bucket] || 0) + 1;
+                });
+                const keys = Object.keys(bins).map(Number).sort((a, b) => a - b);
+                return {
+                    labels: keys.map(k => `${k}-${k + size - 1}`),
+                    values: keys.map(k => bins[k])
+                };
+            }
+
+            // Common chart options for dark theme
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false, // Respect fixed canvas height
+                plugins: { 
+                    legend: { labels: { color: "#e5e7eb" } } 
+                },
+                scales: {
+                    x: { ticks: { color: "#e5e7eb" } },
+                    y: { ticks: { color: "#e5e7eb" } }
+                }
+            };
+
+            // Bin scores for distribution chart
+            const binned = binScores(scores, 10);
+
+            // Score Distribution Chart (Bar)
+            new Chart(document.getElementById("scoreChart"), {
+                type: "bar",
+                data: {
+                    labels: binned.labels,
+                    datasets: [{
+                        label: "Students",
+                        data: binned.values,
+                        backgroundColor: "rgba(99,102,241,0.4)" // Indigo transparent
+                    }]
+                },
+                options: chartOptions
+            });
+
+            // High vs Low Risk Chart (Doughnut)
+            new Chart(document.getElementById("riskChart"), {
+                type: "doughnut",
+                data: {
+                    labels: Object.keys(riskCounts),
+                    datasets: [{
+                        data: Object.values(riskCounts),
+                        backgroundColor: [
+                            "rgba(248,113,113,0.6)", // Red transparent (High Risk)
+                            "rgba(139,92,246,0.6)"   // Purple transparent (Low Risk)
+                        ]
+                    }]
+                },
+                options: chartOptions
+            });
+
+            // Semester Charts (Conditional)
+            if (showSemester && semesters.length > 0) {
+                // Average Score per Semester (Line Chart)
+                new Chart(document.getElementById("avgScoreChart"), {
+                    type: "line",
+                    data: {
+                        labels: semesters,
+                        datasets: [{
+                            label: "Avg Score",
+                            data: avgScores,
+                            borderColor: "rgba(99,102,241,1)", // Indigo solid line
+                            backgroundColor: "rgba(99,102,241,0.2)", // Indigo transparent fill
+                            fill: true,
+                            tension: 0.4 // Smooth curve
+                        }]
+                    },
+                    options: chartOptions
+                });
+
+                // High vs Low Risk per Semester (Stacked Bar Chart)
+                new Chart(document.getElementById("stackedChart"), {
+                    type: "bar",
+                    data: {
+                        labels: semesters,
+                        datasets: [
+                            { 
+                                label: "High Risk", 
+                                data: highCounts, 
+                                backgroundColor: "rgba(248,113,113,0.6)" // Red transparent
+                            },
+                            { 
+                                label: "Low Risk", 
+                                data: lowCounts, 
+                                backgroundColor: "rgba(139,92,246,0.6)" // Purple transparent
+                            }
+                        ]
+                    },
+                    options: {
+                        ...chartOptions,
+                        scales: {
+                            x: { 
+                                stacked: true, 
+                                ticks: { color: "#e5e7eb" } 
+                            },
+                            y: { 
+                                stacked: true, 
+                                ticks: { color: "#e5e7eb" } 
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

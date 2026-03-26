@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .subject-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .attendance-bar {
+      background: #f0f0f0;
+      height: 8px;
+      border-radius: 4px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .attendance-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #667eea);
+      transition: width 0.3s ease;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+
+    .attendance-percent {
+      font-weight: 600;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Student ERP</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="attendance.html">My Attendance</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="notification.html">Notifications</a>
+      <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="studentName">Student</span></h1>
+      <span id="studentId">ID: 2023001</span>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="student">
+      <div>
+        <h2 id="studentDept">Department: CSE</h2>
+        <p>Email: student@example.com</p>
+      </div>
+    </div>
+
+    <!-- Subjects Grid -->
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <h3>Math</h3>
+        <p><strong>Instructor:</strong> Dr. Smith</p>
+        <p><strong>Credits:</strong> 3</p>
+        <p class="attendance-percent">Attendance: 85%</p>
+        <div class="attendance-bar">
+          <div class="attendance-fill" style="width: 85%;"></div>
+        </div>
+        <a href="#" style="color: #667eea; text-decoration: none;">View Details</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>DBMS</h3>
+        <p><strong>Instructor:</strong> Prof. Johnson</p>
+        <p><strong>Credits:</strong> 4</p>
+        <p class="attendance-percent">Attendance: 80%</p>
+        <div class="attendance-bar">
+          <div class="attendance-fill" style="width: 80%;"></div>
+        </div>
+        <a href="#" style="color: #667eea; text-decoration: none;">View Details</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>OS</h3>
+        <p><strong>Instructor:</strong> Dr. Lee</p>
+        <p><strong>Credits:</strong> 3</p>
+        <p class="attendance-percent">Attendance: 78%</p>
+        <div class="attendance-bar">
+          <div class="attendance-fill" style="width: 78%;"></div>
+        </div>
+        <a href="#" style="color: #667eea; text-decoration: none;">View Details</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>ML</h3>
+        <p><strong>Instructor:</strong> Prof. Garcia</p>
+        <p><strong>Credits:</strong> 4</p>
+        <p class="attendance-percent">Attendance: 90%</p>
+        <div class="attendance-bar">
+          <div class="attendance-fill" style="width: 90%;"></div>
+        </div>
+        <a href="#" style="color: #667eea; text-decoration: none;">View Details</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>Networks</h3>
+        <p><strong>Instructor:</strong> Dr. Patel</p>
+        <p><strong>Credits:</strong> 3</p>
+        <p class="attendance-percent">Attendance: 70%</p>
+        <div class="attendance-bar">
+          <div class="attendance-fill" style="width: 70%;"></div>
+        </div>
+        <a href="#" style="color: #667eea; text-decoration: none;">View Details</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

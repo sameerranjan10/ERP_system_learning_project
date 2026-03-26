@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .notifications-list {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .notifications-summary {
+      background: #f8f9ff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+      border-left: 4px solid #667eea;
+    }
+
+    .notification-item {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+      position: relative;
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    .notification-item:hover {
+      background: #f9f9f9;
+    }
+
+    .notification-content {
+      flex: 1;
+      margin-right: 15px;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .notification-description {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .unread-dot {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: #667eea;
+      border-radius: 50%;
+    }
+
+    .notification-actions button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s ease;
+    }
+
+    .notification-actions button:hover {
+      background: #5a67d8;
+    }
+
+    .read {
+      background: #f0f8ff;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Student ERP</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="attendence.html">My Attendance</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="notification.html">Notifications</a>
+      <!-- New Section: Link to Student Performance Prediction ML Flask Project -->
+      <a href="../templates/index.html">Performance Prediction</a>
+      <!-- Note: Update the href to "http://localhost:5000/" if it's a running Flask app -->
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="studentName">Student</span></h1>
+      <span id="studentId">ID: 2023001</span>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="student">
+      <div>
+        <h2 id="studentDept">Department: CSE</h2>
+        <p>Email: student@example.com</p>
+      </div>
+    </div>
+
+    <!-- Notifications Summary -->
+    <div class="notifications-summary">
+      <h3>Notifications</h3>
+      <p>You have <strong>5 new notifications</strong>. Stay updated on attendance, assignments, and events.</p>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="notifications-list">
+      <div class="notification-item" data-read="false">
+        <span class="unread-dot"></span>
+        <div class="notification-content">
+          <div class="notification-title">Attendance Marked for Math</div>
+          <div class="notification-description">You were marked present in today's Math class.</div>
+          <div class="notification-time">2 hours ago</div>
+        </div>
+        <div class="notification-actions">
+          <button onclick="markAsRead(this)">Mark as Read</button>
+        </div>
+      </div>
+
+      <div class="notification-item read" data-read="true">
+        <div class="notification-content">
+          <div class="notification-title">Assignment Due: DBMS Project</div>
+          <div class="notification-description">Submit your DBMS project by tomorrow. Late submissions will be penalized.</div>
+          <div class="notification-time">1 day ago</div>
+        </div>
+        <div class="notification-actions">
+          <button onclick="window.location.href='subjects.html'">View Details</button>
+        </div>
+      </div>
+
+      <div class="notification-item" data-read="false">
+        <span class="unread-dot"></span>
+        <div class="notification-content">
+          <div class="notification-title">Low Attendance Alert: Networks</div>
+          <div class="notification-description">Your attendance in Networks is below 75%. Please attend upcoming classes.</div>
+          <div class="notification-time">3 days ago</div>
+        </div>
+        <div class="notification-actions">
+          <button onclick="markAsRead(this)">Mark as Read</button>
+        </div>
+      </div>
+
+      <div class="notification-item" data-read="false">
+        <span class="unread-dot"></span>
+        <div class="notification-content">
+          <div class="notification-title">Exam Schedule Released</div>
+          <div class="notification-description">Mid-term exams start next week. Check the full schedule in Subjects.</div>
+          <div class="notification-time">5 days ago</div>
+        </div>
+        <div class="notification-actions">
+          <button onclick="markAsRead(this)">Mark as Read</button>
+        </div>
+      </div>
+
+      <div class="notification-item read" data-read="true">
+        <div class="notification-content">
+          <div class="notification-title">Welcome to ERP System</div>
+          <div class="notification-description">Your account has been activated. Explore the dashboard for more features.</div>
+          <div class="notification-time">1 week ago</div>
+        </div>
+        <div class="notification-actions">
+          <button onclick="window.location.href='dashboard.html'">Go to Dashboard</button>
+        </div>
+      </div>
+
+      <!-- Add more notifications as needed -->
+    </div>
+  </div>
+
+  <script>
+    // Simple JavaScript to mark notifications as read (client-side demo)
+    function markAsRead(button) {
+      const item = button.closest('.notification-item');
+      const unreadDot = item.querySelector('.unread-dot');
+      
+      if (unreadDot) {
+        unreadDot.style.display = 'none';
+      }
+      
+      item.classList.add('read');
+      item.setAttribute('data-read', 'true');
+      button.textContent = 'Read';
+      button.disabled = true;
+      button.style.background = '#ccc';
+      
+      // Optional: Update summary (e.g., decrement new notifications count)
+      const summary = document.querySelector('.notifications-summary strong');
+      if (summary) {
+        let count = parseInt(summary.textContent) || 0;
+        if (count > 0) {
+          summary.textContent = (count - 1) + ' new notifications';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

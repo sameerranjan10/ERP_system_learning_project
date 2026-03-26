@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Student Data</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #1c1c1c;
+            --bg-button: #393939;
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --text-muted: #e5e7eb;
+            --accent-purple: #a855f7;
+            --accent-indigo: #6366f1;
+            --accent-red: #dc2626;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            color: var(--text-primary);
+            font-family: 'General Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .content {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .heading {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--text-primary), rgba(255, 255, 255, 0.7));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            font-family: 'Clash Grotesk', sans-serif;
+            text-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .form-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 32px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 300;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .file-label:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .file-icon {
+            background: var(--bg-button);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .file-label:hover .file-icon {
+            background: var(--accent-purple);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .help-text {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+
+        .threshold-label {
+            display: block;
+            color: var(--text-secondary);
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .threshold-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-family: 'General Sans', sans-serif;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .threshold-input:focus {
+            outline: none;
+            border-color: var(--accent-indigo);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .threshold-input::placeholder {
+            font-family: 'General Sans', sans-serif !important;
+            font-weight: lighter !important;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-family: 'General Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: var(--bg-button);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--shadow);
+            color: var(--text-secondary);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button-icon {
+            background: var(--bg-button);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .button:hover .button-icon {
+            background: var(--accent-indigo);
+        }
+
+        .submit-button:hover .button-icon {
+            background: var(--accent-purple);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Subtle background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <!-- Heading -->
+            <h1 class="heading">Upload Student Data</h1>
+
+            <!-- Upload Form -->
+            <form method="POST" enctype="multipart/form-data" class="form-container">
+                <!-- File Input -->
+                <div class="form-group">
+                    <label for="file" class="file-label">
+                        <div class="file-icon">
+                            <i class='bx bx-upload'></i>
+                        </div>
+                        <span>Select CSV/Excel File</span>
+                    </label>
+                    <input type="file" id="file" name="file" accept=".csv,.xlsx,.xls" required class="file-input">
+                    <div class="help-text">Allowed formats: CSV, XLSX, XLS</div>
+                </div>
+
+                <!-- Risk Threshold Input -->
+                <div class="form-group">
+                    <label for="threshold" class="threshold-label">High-Risk Threshold</label>
+                    <input class="threshold-input" type="number" id="threshold" name="threshold" value="40" step="1" min="0" max="100" placeholder="Enter threshold (0-100)">
+                    <div class="help-text">
+                        Students with predicted scores below this value will be marked as
+                        <span style="color: var(--accent-red); font-weight: 300;">HIGH RISK</span>.
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="buttons-grid">
+                    <!-- Upload Button -->
+                    <button type="submit" class="button submit-button">
+                        <div class="button-icon">
+                            <i class='bx bx-upload'></i>
+                        </div>
+                        Upload & Predict
+                    </button>
+
+                    <!-- Model Report Button -->
+                    <a href="/model_report" class="button">
+                        <div class="button-icon">
+                            <i class='bx bx-bar-chart-alt-2'></i>
+                        </div>
+                        View Model Report
+                    </a>
+
+                    <!-- Back Button -->
+                    <a href="/" class="button">
+                        <div class="button-icon">
+                            <i class='bx bx-left-arrow-alt'></i>
+                        </div>
+                        Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

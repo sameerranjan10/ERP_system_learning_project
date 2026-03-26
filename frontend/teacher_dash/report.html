@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .chart-box, .table-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .table-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .table-box th, .table-box td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .table-box th {
+      background: #f1f1f1;
+    }
+
+    .grade-a { color: #4CAF50; font-weight: bold; }
+    .grade-b { color: #2196F3; font-weight: bold; }
+    .grade-c { color: #FF9800; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Teacher ERP</h2>
+      <a href="teacher.html">Dashboard</a>
+      <a href="section.html">My Sections</a>
+      <a href="report.html">Reports</a>
+      <a href="alerts.html">Alerts</a>
+       <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="teacherName">Dr. Sharma</span></h1>
+      <span id="teacherId">ID: T1023</span>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Overall Performance (Class Average)</h3>
+        <canvas id="performancePie"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Subject-wise Performance (Average Grades)</h3>
+        <canvas id="subjectBar"></canvas>
+      </div>
+    </div>
+
+    <!-- Subject Performance Table -->
+    <div class="table-box">
+      <h3>Student Subject Performance (CSE-A Example)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Programming (Grade)</th>
+            <th>Maths (Grade)</th>
+            <th>Database (Grade)</th>
+            <th>Overall %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S101</td>
+            <td>Aman Verma</td>
+            <td class="grade-a">A (85%)</td>
+            <td class="grade-b">B (78%)</td>
+            <td class="grade-a">A (88%)</td>
+            <td>84%</td>
+          </tr>
+          <tr>
+            <td>S102</td>
+            <td>Priya Singh</td>
+            <td class="grade-b">B (76%)</td>
+            <td class="grade-a">A (88%)</td>
+            <td class="grade-b">B (80%)</td>
+            <td>81%</td>
+          </tr>
+          <tr>
+            <td>S103</td>
+            <td>Rahul Patel</td>
+            <td class="grade-a">A (90%)</td>
+            <td class="grade-c">C (70%)</td>
+            <td class="grade-b">B (82%)</td>
+            <td>81%</td>
+          </tr>
+          <tr>
+            <td>S104</td>
+            <td>Neha Kapoor</td>
+            <td class="grade-b">B (79%)</td>
+            <td class="grade-b">B (75%)</td>
+            <td class="grade-a">A (92%)</td>
+            <td>82%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Overall Performance Summary Table -->
+    <div class="table-box">
+      <h3>Overall Performance Summary (All Sections)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Average Attendance %</th>
+            <th>Average Grade %</th>
+            <th>Top Performer</th>
+            <th>Low Performer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CSE-A</td>
+            <td>80%</td>
+            <td>82%</td>
+            <td>Aman Verma (84%)</td>
+            <td>Rahul Patel (81%)</td>
+          </tr>
+          <tr>
+            <td>CSE-B</td>
+            <td>76%</td>
+            <td>78%</td>
+            <td>Priya Gupta (80%)</td>
+            <td>Arjun Mehta (72%)</td>
+          </tr>
+          <tr>
+            <td>CSE-C</td>
+            <td>79%</td>
+            <td>81%</td>
+            <td>Sneha Roy (85%)</td>
+            <td>Ravi Kumar (75%)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 10px; font-size: 14px; color: #666;">
+        * Data based on quizzes, assignments, and exams. Export to PDF available in full version.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Dummy Data for Charts
+    const performanceData = [82, 18]; // Overall average 82%, rest is below average
+    const subjectData = {
+      labels: ['Programming', 'Maths', 'Database'],
+      values: [83, 79, 85]
+    };
+
+    // Pie Chart: Overall Performance
+    new Chart(document.getElementById("performancePie"), {
+      type: "doughnut",
+      data: {
+        labels: ["Above Average", "Below Average"],
+        datasets: [{
+          data: performanceData,
+          backgroundColor: ["#4CAF50", "#F44336"]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    // Bar Chart: Subject-wise Performance
+    new Chart(document.getElementById("subjectBar"), {
+      type: "bar",
+      data: {
+        labels: subjectData.labels,
+        datasets: [{
+          label: "Average %",
+          data: subjectData.values,
+          backgroundColor: "#232526",
+          borderColor: "#414345",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

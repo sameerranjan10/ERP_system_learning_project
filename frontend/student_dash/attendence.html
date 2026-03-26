@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Attendance - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .attendance-table {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #f4f6f9;
+      font-weight: 600;
+    }
+
+    .status-present {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .status-absent {
+      color: #F44336;
+      font-weight: bold;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Student ERP</h2>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="attendence.html">My Attendance</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="notification.html">Notifications</a>
+      <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="studentName">Student</span></h1>
+      <span id="studentId">ID: 2023001</span>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="student">
+      <div>
+        <h2 id="studentDept">Department: CSE</h2>
+        <p>Email: student@example.com</p>
+      </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="summary-card">
+      <h3>Overall Attendance Summary</h3>
+      <p>Total Classes: 45</p>
+      <p>Present: 37 (82%)</p>
+      <p>Absent: 8 (18%)</p>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="attendance-table">
+      <h3>Attendance History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Subject</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2023-10-01</td>
+            <td>Math</td>
+            <td>09:00 AM</td>
+            <td class="status-present">Present</td>
+          </tr>
+          <tr>
+            <td>2023-10-02</td>
+            <td>DBMS</td>
+            <td>10:30 AM</td>
+            <td class="status-absent">Absent</td>
+          </tr>
+          <tr>
+            <td>2023-10-03</td>
+            <td>OS</td>
+            <td>11:30 AM</td>
+            <td class="status-present">Present</td>
+          </tr>
+          <tr>
+            <td>2023-10-04</td>
+            <td>ML</td>
+            <td>02:00 PM</td>
+            <td class="status-present">Present</td>
+          </tr>
+          <tr>
+            <td>2023-10-05</td>
+            <td>Networks</td>
+            <td>03:00 PM</td>
+            <td class="status-present">Present</td>
+          </tr>
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

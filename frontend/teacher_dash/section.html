@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Sections - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-container {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .section-container h3 {
+      margin-top: 0;
+      color: #232526;
+    }
+
+    .section-container table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .section-container th, .section-container td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .section-container th {
+      background: #f1f1f1;
+    }
+
+    .attendance-checkbox {
+      transform: scale(1.2);
+    }
+
+    .submit-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Teacher ERP</h2>
+      <a href="teacher.html">Dashboard</a>
+      <a href="section.html">My Sections</a>
+      <a href="report.html">Reports</a>
+      <a href="alerts.html">Alerts</a>
+       <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="teacherName">Dr. Sharma</span></h1>
+      <span id="teacherId">ID: T1023</span>
+    </div>
+
+    <!-- Sections -->
+    <div id="sectionsContainer">
+      <!-- CSE-A Section -->
+      <div class="section-container">
+        <h3>CSE-A (30 Students) - Mark Attendance</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Present</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S101</td><td>Aman Verma</td><td><input type="checkbox" class="attendance-checkbox" checked></td></tr>
+            <tr><td>S102</td><td>Priya Singh</td><td><input type="checkbox" class="attendance-checkbox"></td></tr>
+            <tr><td>S103</td><td>Rahul Patel</td><td><input type="checkbox" class="attendance-checkbox" checked></td></tr>
+            <!-- Add more rows dynamically if needed -->
+          </tbody>
+        </table>
+        <button class="submit-btn" onclick="submitAttendance('CSE-A')">Submit Attendance</button>
+      </div>
+
+      <!-- CSE-B Section -->
+      <div class="section-container">
+        <h3>CSE-B (28 Students) - Mark Attendance</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Present</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S114</td><td>Priya Gupta</td><td><input type="checkbox" class="attendance-checkbox"></td></tr>
+            <tr><td>S115</td><td>Arjun Mehta</td><td><input type="checkbox" class="attendance-checkbox" checked></td></tr>
+            <tr><td>S116</td><td>Neha Sharma</td><td><input type="checkbox" class="attendance-checkbox"></td></tr>
+            <!-- Add more rows dynamically if needed -->
+          </tbody>
+        </table>
+        <button class="submit-btn" onclick="submitAttendance('CSE-B')">Submit Attendance</button>
+      </div>
+
+      <!-- CSE-C Section -->
+      <div class="section-container">
+        <h3>CSE-C (32 Students) - Mark Attendance</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Present</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S129</td><td>Ravi Kumar</td><td><input type="checkbox" class="attendance-checkbox"></td></tr>
+            <tr><td>S130</td><td>Sneha Roy</td><td><input type="checkbox" class="attendance-checkbox" checked></td></tr>
+            <tr><td>S131</td><td>Vikram Joshi</td><td><input type="checkbox" class="attendance-checkbox"></td></tr>
+            <!-- Add more rows dynamically if needed -->
+          </tbody>
+        </table>
+        <button class="submit-btn" onclick="submitAttendance('CSE-C')">Submit Attendance</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function submitAttendance(section) {
+      // Dummy function - later integrate with backend API
+      alert(`Attendance submitted for ${section}! (This would save to database)`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .chart-box, .table-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .table-box table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .table-box th, .table-box td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .table-box th {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Teacher ERP</h2>
+      <a href="#">Dashboard</a>
+      <a href="section.html">My Sections</a>
+      <a href="report.html">Reports</a>
+      <a href="alerts.html">Alerts</a>
+       <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a> <!-- Updated logout link -->
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="teacherName">Dr. Sharma</span></h1>
+      <span id="teacherId">ID: T1023</span>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Overall Attendance (My Sections)</h3>
+        <canvas id="sectionPie"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Section-wise Attendance</h3>
+        <canvas id="sectionBar"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Monthly Trend</h3>
+        <canvas id="teacherTrend"></canvas>
+      </div>
+    </div>
+
+    <!-- Student List -->
+    <div class="table-box">
+      <h3>Low Attendance Students (&lt; 75%)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Section</th>
+            <th>Attendance %</th>
+          </tr>
+        </thead>
+        <tbody id="lowAttendanceTable">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Dummy Data (later from backend API)
+    const overall = 78;
+    const sectionWise = {
+      "CSE-A": 80,
+      "CSE-B": 76,
+      "CSE-C": 79
+    };
+    const trend = [70, 74, 76, 80, 82, 78, 79];
+    const lowAttendance = [
+      {id: "S101", name: "Aman Verma", sec: "CSE-A", att: 68},
+      {id: "S114", name: "Priya Gupta", sec: "CSE-B", att: 72},
+      {id: "S129", name: "Ravi Kumar", sec: "CSE-C", att: 60}
+    ];
+
+    // Pie chart
+    new Chart(document.getElementById("sectionPie"), {
+      type: "doughnut",
+      data: {
+        labels: ["Present", "Absent"],
+        datasets: [{
+          data: [overall, 100 - overall],
+          backgroundColor: ["#4CAF50", "#F44336"]
+        }]
+      }
+    });
+
+    // Bar chart
+    new Chart(document.getElementById("sectionBar"), {
+      type: "bar",
+      data: {
+        labels: Object.keys(sectionWise),
+        datasets: [{
+          label: "Attendance %",
+          data: Object.values(sectionWise),
+          backgroundColor: "#232526"
+        }]
+      }
+    });
+
+    // Line chart
+    new Chart(document.getElementById("teacherTrend"), {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+        datasets: [{
+          label: "Attendance %",
+          data: trend,
+          borderColor: "#764ba2",
+          fill: false,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Fill table dynamically
+    const tbody = document.getElementById("lowAttendanceTable");
+    lowAttendance.forEach(stu => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${stu.id}</td>
+          <td>${stu.name}</td>
+          <td>${stu.sec}</td>
+          <td>${stu.att}%</td>
+        </tr>
+      `;
+    });
+  </script>
+</body>
+</html>

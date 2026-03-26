@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .sidebar a.active {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 20px;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .chart-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Student ERP</h2>
+      <a href="#" class="active">Dashboard</a>
+      <a href="attendence.html">My Attendance</a>
+      <a href="subjects.html">Subjects</a>
+      <a href="notification.html">Notifications</a>
+      <!-- New Section: Link to Student Performance Prediction ML Flask Project -->
+      <a href="../templates/index.html">Performance Prediction</a>
+      <!-- Note: Update the href to "http://localhost:5000/" if it's a running Flask app -->
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="studentName">Student</span></h1>
+      <span id="studentId">ID: 2023001</span>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="student">
+      <div>
+        <h2 id="studentDept">Department: CSE</h2>
+        <p>Email: student@example.com</p>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Overall Attendance</h3>
+        <canvas id="attendancePie"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Monthly Trend</h3>
+        <canvas id="trendChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Subject-wise Attendance</h3>
+        <canvas id="subjectBar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dummy Data (later fetch from backend API)
+    const overall = 82; // %
+    const trend = [75, 80, 85, 78, 90, 88, 92];
+    const subjects = {
+      "Math": 85,
+      "DBMS": 80,
+      "OS": 78,
+      "ML": 90,
+      "Networks": 70
+    };
+
+    // Pie Chart (Overall Attendance)
+    new Chart(document.getElementById("attendancePie"), {
+      type: "doughnut",
+      data: {
+        labels: ["Present", "Absent"],
+        datasets: [{
+          data: [overall, 100 - overall],
+          backgroundColor: ["#4CAF50", "#F44336"]
+        }]
+      }
+    });
+
+    // Line Chart (Monthly Trend)
+    new Chart(document.getElementById("trendChart"), {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
+        datasets: [{
+          label: "Attendance %",
+          data: trend,
+          borderColor: "#667eea",
+          fill: false,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Bar Chart (Subject-wise Attendance)
+    new Chart(document.getElementById("subjectBar"), {
+      type: "bar",
+      data: {
+        labels: Object.keys(subjects),
+        datasets: [{
+          label: "Attendance %",
+          data: Object.values(subjects),
+          backgroundColor: "#764ba2"
+        }]
+      }
+    });
+  </script>
+</body>
+</html>

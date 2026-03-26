@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts - Attendance ERP</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      height: 100vh;
+      background: #f4f6f9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      display: block;
+      border-radius: 10px;
+      margin: 5px 0;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .alert-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .alert-item {
+      padding: 10px;
+      border-left: 4px solid #F44336;
+      background: #fff5f5;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    .alert-item.high-risk {
+      border-left-color: #FF9800;
+      background: #fff8e1;
+    }
+
+    .alert-item h4 {
+      margin: 0 0 5px 0;
+      color: #232526;
+    }
+
+    .alert-item p {
+      margin: 0;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <h2>Teacher ERP</h2>
+      <a href="teacher.html">Dashboard</a>
+      <a href="section.html">My Sections</a>
+      <a href="report.html">Reports</a>
+      <a href="alerts.html">Alerts</a>
+       <a href="../templates/index.html">Performance Prediction</a>
+    </div>
+    <div>
+      <a href="../login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Welcome, <span id="teacherName">Dr. Sharma</span></h1>
+      <span id="teacherId">ID: T1023</span>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alert-box">
+      <h3>Low Attendance Alerts (<75%)</h3>
+      <div class="alert-item">
+        <h4>Aman Verma (S101, CSE-A)</h4>
+        <p>Attendance: 68%. Below threshold. Notify parents?</p>
+      </div>
+      <div class="alert-item">
+        <h4>Priya Gupta (S114, CSE-B)</h4>
+        <p>Attendance: 72%. Monitor closely.</p>
+      </div>
+      <div class="alert-item">
+        <h4>Ravi Kumar (S129, CSE-C)</h4>
+        <p>Attendance: 70%. Improvement needed.</p>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <h3>High-Risk Alerts (<60% - Academic Probation Risk)</h3>
+      <div class="alert-item high-risk">
+        <h4>Ravi Kumar (S129, CSE-C)</h4>
+        <p>Attendance: 60%. High risk - Schedule counseling.</p>
+      </div>
+      <div class="alert-item high-risk">
+        <h4>John Doe (S150, CSE-A)</h4>
+        <p>Attendance: 55%. Urgent intervention required.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Could add real-time polling for new alerts here
+  </script>
+</body>
+</html>
